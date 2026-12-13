@@ -78,7 +78,12 @@ jobs:
         run: |
           cd "$WORK/src"
           cp "$GITHUB_WORKSPACE/config/seed.config" .config
-          make defconfig
+          # runner 上 kconfig 遇到第三方 feed 的递归依赖会直接 segfault，
+          # 失败时回退到本地已验证的完整配置（config/full.config）
+          if ! make defconfig; then
+            echo "::warning::make defconfig 失败（kconfig 崩溃），回退到 config/full.config"
+            cp "$GITHUB_WORKSPACE/config/full.config" .config || exit 1
+          fi
           echo "启用包数: $(grep -c '^CONFIG_PACKAGE_.*=y' .config)"
           missing=0
           for p in luci-app-store luci-app-passwall kmod-igc luci-app-dockerman tailscale ipt2socks; do

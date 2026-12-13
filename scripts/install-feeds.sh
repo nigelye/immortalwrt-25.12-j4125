@@ -39,4 +39,8 @@ run -p oaf luci-app-oaf oaf
 # 注意：turboacc 不再安装——它的 firewall4 覆盖包硬依赖 kmod-nft-fullcone，
 # 该模块在 25.12 有 kconfig 自依赖缺陷，会导致 rootfs 组装阶段失败。
 
+# 消除 kconfig 递归依赖：mihomo-alpha 与 mihomo-meta 互相 PROVIDES/CONFLICTS，
+# 会让 kconfig 在全新环境下无限递归直至 segfault。只保留 mihomo-meta。
+rm -rf package/feeds/nikki/mihomo-alpha
+
 echo "[feeds] 包链接完成"
