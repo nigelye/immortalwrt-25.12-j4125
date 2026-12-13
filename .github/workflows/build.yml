@@ -138,6 +138,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v$(date +%Y.%m.%d)"
+          NOTES="自动编译产物 | 目标 x86/64 (J4125 + 4x Intel i225-V) | 内核 6.12 | rootfs squashfs 4GiB | 内置 iStore / passwall / nikki / AdGuardHome / smartdns / mosdns / docker / qBittorrent / ksmbd / filebrowser / lucky / tailscale / zerotier / OAF / mwan3 / sqm | UEFI 刷机请用 combined-efi.img.gz"
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" \
             out/*combined-efi.img.gz \
@@ -145,10 +146,4 @@ jobs:
             out/sha256sums \
             out/source-version.txt \
             --title "ImmortalWrt 25.12 x86_64 ($TAG)" \
-            --notes "自动编译产物。
-
-- 目标：x86/64 (J4125 / 4×Intel i225-V)
-- 内核：6.12
-- rootfs：squashfs，分区 4 GiB
-- 内置：iStore、passwall、nikki(mihomo)、AdGuardHome、smartdns、mosdns、docker、qBittorrent、ksmbd、filebrowser、lucky、tailscale、zerotier、OAF、mwan3、sqm
-- UEFI 刷机请用 \`*combined-efi.img.gz\`"
+            --notes "$NOTES"
