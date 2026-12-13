@@ -96,7 +96,10 @@ jobs:
           if [ "$(grep -c '^CONFIG_PACKAGE' .config)" -lt 100 ]; then
             echo "配置未生效"; exit 1
           fi
-          [ "$missing" -eq 1 ] && echo "警告：有关键包未启用"
+          if [ "$missing" -eq 1 ]; then
+            echo "警告：有关键包未启用"
+          fi
+          exit 0
 
       - name: 预下载
         if: ${{ inputs.skip_download != true }}
